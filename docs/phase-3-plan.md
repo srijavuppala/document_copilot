@@ -376,7 +376,7 @@ The step Phase 3 has never had. In order:
 2. `uv run ruff check .` — clean.
 3. `uv run python -m evals.run_answers --question 1 --output /tmp/q1.json` — one question
    first, to measure real cost and latency before spending the full suite.
-4. `uv run python -m evals.run_answers --output docs/evals/answers-run-1.json` — all
+4. `uv run python -m evals.run_answers --output backend/evals/reports/answers-run-1.json` — all
    questions. Required: `all_passed`, `grounding_failures == 0`, `run_errors == 0`, every
    question at `answer_partition_coverage == 1.0`, and Q11 refusing.
 5. `uv run python -m app.assistant.cli "Should I buy NVDA?"` — returns `OutOfScope`.

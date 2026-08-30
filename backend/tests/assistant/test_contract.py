@@ -28,6 +28,7 @@ def test_insufficient_evidence_is_separate_output_shape() -> None:
 def test_citation_requires_verbatim_quote() -> None:
     with pytest.raises(ValidationError):
         Citation(
+            citation_index=1,
             chunk_id=UUID("11111111-1111-4111-8111-111111111111"),
             quote="",
         )
@@ -54,6 +55,17 @@ def test_answer_rejects_a_citation_with_no_marker_in_the_prose():
         Answer(
             prose="Net sales grew.",
             citations=[Citation(citation_index=1, chunk_id=uuid4(), quote="grew")],
+        )
+
+
+def test_answer_rejects_duplicate_citation_indexes():
+    with pytest.raises(ValidationError, match="unique"):
+        Answer(
+            prose="Net sales grew [1] and margin widened [1].",
+            citations=[
+                Citation(citation_index=1, chunk_id=uuid4(), quote="grew"),
+                Citation(citation_index=1, chunk_id=uuid4(), quote="widened"),
+            ],
         )
 
 

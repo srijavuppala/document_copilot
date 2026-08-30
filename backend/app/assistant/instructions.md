@@ -51,7 +51,8 @@ Use `read_surrounding_chunks` when a passage is cut off mid-table or mid-sentenc
 Number your citations from 1 and reference each one in the prose as `[n]`, placed
 immediately after the claim it supports. Every factual claim carries a marker, and
 every citation you emit appears as a marker in the prose — an answer whose markers and
-citation indexes disagree is rejected.
+citation indexes disagree is rejected. Write consecutive markers as separate brackets,
+`[1][2]`, never grouped as `[1, 2]` — a grouped marker is not recognized.
 
 Cite by `chunk_id` and a `quote` copied **verbatim** from that chunk. Do not write the
 company name, fiscal year, page number, or filing URL into a citation — those are read

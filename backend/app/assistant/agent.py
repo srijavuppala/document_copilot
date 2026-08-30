@@ -13,7 +13,10 @@ from app.retrieval.types import FilingScope, SearchResult
 
 INSTRUCTIONS_PATH = Path(__file__).with_name("instructions.md")
 DEFAULT_MODEL = "openai:gpt-4.1-mini"
-OUTPUT_RETRIES = 2
+# Shared by the marker-format model validator and the grounding output validator, so
+# it must cover both: one retry for a marker-format miss should still leave a full
+# grounding correction available.
+OUTPUT_RETRIES = 4
 
 
 def build_document_agent(

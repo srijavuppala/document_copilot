@@ -71,6 +71,9 @@ Only run the apply command when you are ready to change the database.
 - `app/main.py` - FastAPI app and routes.
 - `app/config.py` - environment settings. Import `settings` from here.
 - `app/database/models/` - SQLAlchemy models.
+- `app/assistant/` - the grounded-answer agent, its typed outputs, and citation resolution.
+- `app/retrieval/` - hybrid (vector + FTS) filing search over the ingested corpus.
+- `app/grounding/` - validates that a model's citations quote a retrieved chunk verbatim.
 - `tests/` - backend tests.
 
 Avoid reading environment variables directly in app code. Use `from app.config import settings`.

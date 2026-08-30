@@ -73,7 +73,18 @@ def _chunk(chunk_id: UUID, text: str, index: int = 0) -> SearchResult:
         chunk_text=text,
         score=1.0,
         source="test",
-        metadata={"ticker": "AAPL", "fiscal_year": 2024, "section_label": "item_8"},
+        metadata={
+            "ticker": "AAPL",
+            "company": "Apple Inc.",
+            "fiscal_year": 2024,
+            "filing_type": "10-K",
+            "accession_number": "0000320193-24-000123",
+            "section_label": "item_8",
+            "section": "Item 8 - Financial Statements and Supplementary Data",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+            "page": 42,
+            "page_end": 43,
+        },
     )
 
 
@@ -214,6 +225,14 @@ def test_answer_citing_a_retrieved_chunk_passes() -> None:
     assert isinstance(run.result, Answer)
     assert run.result.citations[0].chunk_id == CHUNK_A
     assert run.exit_code == EXIT_ANSWER
+
+    resolved = run.resolved_citations
+    assert len(resolved) == 1
+    assert resolved[0].chunk_id == CHUNK_A
+    assert resolved[0].source.ticker == "AAPL"
+    assert resolved[0].source.fiscal_year == 2024
+    assert resolved[0].source.page == 42
+    assert resolved[0].source.edgar_url.startswith("https://www.sec.gov/")
 
 
 def test_quote_is_matched_after_normalization() -> None:

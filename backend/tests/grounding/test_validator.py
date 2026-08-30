@@ -1,10 +1,26 @@
 from __future__ import annotations
 
+import subprocess
+import sys
+from pathlib import Path
 from uuid import UUID
 
 from app.assistant.outputs import Answer, Citation
 from app.grounding.validator import GroundingValidator, quote_in_chunk
 from app.retrieval.types import SearchResult
+
+
+def test_grounding_package_imports_without_the_assistant_package_loaded() -> None:
+    # The cycle only reproduces in a fresh interpreter: once any module has imported
+    # app.assistant, app.grounding.validator resolves fine.
+    result = subprocess.run(
+        [sys.executable, "-c", "from app.grounding.validator import quote_in_chunk"],
+        capture_output=True,
+        text=True,
+        cwd=Path(__file__).resolve().parents[2],
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
 
 
 def test_quote_in_chunk_normalizes_whitespace_quotes_and_case() -> None:

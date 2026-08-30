@@ -492,7 +492,14 @@ What *is* verified, from the smoke check, independent of embeddings:
 - Scope filtering: 10 results, all AAPL FY2024.
 - Unknown-section guard: `Item 12` raises as expected.
 
-Vector search, the hybrid retriever, `run_retrieval`, and `run_answers` — everything downstream of query embeddings — remain unverified. None of the four boxes above are checked; none of Phase 3's grounding, citation, or refusal behavior has been measured against the live corpus. Re-run `cd backend && uv run python -m evals.run_answers --output evals/reports/answers-<date>.json` once the OpenAI account is active — that single command completes Steps 2, 4, and 5 of `task-5-brief.md` and produces the first real number.
+Vector search, the hybrid retriever, `run_retrieval`, and `run_answers` — everything downstream of query embeddings — remain unverified. None of the four boxes above are checked; none of Phase 3's grounding, citation, or refusal behavior has been measured against the live corpus. Once the OpenAI account is active, re-run both evals from `backend/`:
+
+```bash
+uv run python -m evals.run_retrieval --k 50 > evals/reports/retrieval-<date>.json
+uv run python -m evals.run_answers   --output evals/reports/answers-<date>.json
+```
+
+`run_retrieval` measures recall@k and partition coverage (Step 2); `run_answers` measures grounding, citations, and refusals (Steps 4 and 5). See the Task 5 section of [foundations-plan.md](foundations-plan.md) for the full numbered steps.
 
 ### Typed Output Contract
 

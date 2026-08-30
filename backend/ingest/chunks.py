@@ -4,7 +4,6 @@ import argparse
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 from sqlalchemy import create_engine, delete, func, select
 from sqlalchemy.orm import Session
@@ -229,21 +228,6 @@ def _build_document_chunk(
         token_count=chunk.token_count,
         metadata_=dict(chunk.metadata),
     )
-
-
-def build_source_document_record(parsed: ParsedFiling) -> dict[str, Any]:
-    document = _build_source_document(parsed)
-    return {
-        "ticker": document.ticker,
-        "company": document.company,
-        "filing_type": document.filing_type,
-        "filing_date": document.filing_date,
-        "fiscal_year": document.fiscal_year,
-        "accession_number": document.accession_number,
-        "edgar_source_url": document.edgar_source_url,
-        "normalized_markdown": document.normalized_markdown,
-        "content_hash": document.content_hash,
-    }
 
 
 if __name__ == "__main__":

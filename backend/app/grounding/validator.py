@@ -2,10 +2,13 @@ from __future__ import annotations
 
 import unicodedata
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 from uuid import UUID
 
-from app.assistant.outputs import Answer
 from app.retrieval.types import SearchResult
+
+if TYPE_CHECKING:
+    from app.assistant.outputs import Answer
 
 
 @dataclass(frozen=True)

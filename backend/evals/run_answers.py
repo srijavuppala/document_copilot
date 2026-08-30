@@ -15,6 +15,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
 from app.assistant.agent import DEFAULT_MODEL
+from app.assistant.citations import ResolvedCitation
 from app.assistant.outputs import Answer, InsufficientEvidence
 from app.assistant.runner import GroundedRun, GroundingFailure, run_grounded_answer
 from app.config import settings
@@ -88,6 +89,7 @@ def build_answer_report(golden: GoldenQuestion, run: GroundedRun) -> dict[str, o
     outcome = type(result).__name__
     citation_count = 0
     filings_cited: set[str] = set()
+    resolved_citations: tuple[ResolvedCitation, ...] = ()
 
     if isinstance(result, GroundingFailure):
         errors.append(f"Grounding failure: {result.detail}")
@@ -98,14 +100,20 @@ def build_answer_report(golden: GoldenQuestion, run: GroundedRun) -> dict[str, o
         if golden.expects_refusal:
             errors.append("Answered a question that should have been refused.")
         citation_count = len(result.citations)
+        all_citations_in_ledger = True
         for citation in result.citations:
             chunk = chunks_by_id.get(citation.chunk_id)
             if chunk is None:
                 errors.append(f"Citation not in ledger: {citation.chunk_id}")
+                all_citations_in_ledger = False
                 continue
             filings_cited.add(_filing_key(chunk.metadata))
             if not quote_in_chunk(citation.quote, chunk.chunk_text):
                 errors.append(f"Quote not in cited chunk: {citation.chunk_id}")
+        # resolve_citations trusts every chunk id is in the ledger, a guarantee only
+        # true once every citation above has cleared the ledger check.
+        if all_citations_in_ledger:
+            resolved_citations = run.resolved_citations
 
     return {
         "id": golden.id,
@@ -113,6 +121,7 @@ def build_answer_report(golden: GoldenQuestion, run: GroundedRun) -> dict[str, o
         "expects_refusal": golden.expects_refusal,
         "citation_count": citation_count,
         "filings_cited": sorted(filings_cited),
+        "citations": [c.model_dump(mode="json") for c in resolved_citations],
         "chunks_seen": len(run.ledger),
         "grounding_retries": run.grounding_retries,
         "errors": errors,
@@ -129,6 +138,7 @@ def build_error_report(golden: GoldenQuestion, exc: Exception) -> dict[str, obje
         "expects_refusal": golden.expects_refusal,
         "citation_count": 0,
         "filings_cited": [],
+        "citations": [],
         "chunks_seen": 0,
         "grounding_retries": 0,
         "errors": [f"{type(exc).__name__}: {exc}"],

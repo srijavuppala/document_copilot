@@ -36,6 +36,9 @@ class Answer(BaseModel):
                 f"and every citation needs a marker in the prose."
             )
             raise ValueError(msg)
+        if len(indexes) != len(self.citations):
+            msg = "citation_index values must be unique."
+            raise ValueError(msg)
         return self
 
 
