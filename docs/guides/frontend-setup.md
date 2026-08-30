@@ -10,8 +10,10 @@ pnpm create vite . --template react-ts
 pnpm install
 pnpm add react-router-dom @supabase/supabase-js
 pnpm add -D tailwindcss @tailwindcss/vite
-pnpm dlx shadcn@latest init
+pnpm dlx shadcn@latest init --template vite --base base --preset nova --no-monorepo
 ```
+
+Before running `shadcn init`, make sure `vite.config.ts` includes `@tailwindcss/vite` and the `@` alias, `tsconfig.json` / `tsconfig.app.json` include the `@/*` path mapping, and `src/index.css` starts with `@import "tailwindcss";`.
 
 ## Run
 
