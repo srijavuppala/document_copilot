@@ -26,13 +26,15 @@ def test_grounding_validator_requires_retrieved_chunk_and_verbatim_quote() -> No
         ),
     )
     answer = Answer(
-        prose="Revenue increased.",
+        prose="Revenue increased [1] [2].",
         citations=[
             Citation(
+                citation_index=1,
                 chunk_id=UUID("11111111-1111-4111-8111-111111111111"),
                 quote="Revenue was $130,497 in fiscal 2025.",
             ),
             Citation(
+                citation_index=2,
                 chunk_id=UUID("22222222-2222-4222-8222-222222222222"),
                 quote="not retrieved",
             ),
@@ -55,9 +57,10 @@ def test_grounding_validator_rejects_quote_not_in_chunk() -> None:
         ),
     )
     answer = Answer(
-        prose="Revenue increased.",
+        prose="Revenue increased [1].",
         citations=[
             Citation(
+                citation_index=1,
                 chunk_id=UUID("11111111-1111-4111-8111-111111111111"),
                 quote="Margins improved because of generative AI.",
             )

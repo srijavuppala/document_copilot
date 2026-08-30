@@ -110,9 +110,10 @@ def test_answer_report_flags_a_citation_missing_from_the_ledger() -> None:
     ledger = RetrievedChunkLedger()
     run = GroundedRun(
         result=Answer(
-            prose="Revenue grew.",
+            prose="Revenue grew [1].",
             citations=[
                 Citation(
+                    citation_index=1,
                     chunk_id=UUID("99999999-9999-4999-8999-999999999999"),
                     quote="Revenue grew.",
                 )

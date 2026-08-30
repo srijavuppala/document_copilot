@@ -98,15 +98,20 @@ def call_tool(name: str, **args: object) -> Step:
 
 
 def answer_with(*citations: tuple[UUID, str]) -> Step:
+    markers = " ".join(f"[{index}]" for index in range(1, len(citations) + 1))
     return lambda info: ModelResponse(
         parts=[
             ToolCallPart(
                 "final_result_Answer",
                 {
-                    "prose": "Revenue grew.",
+                    "prose": f"Revenue grew {markers}.",
                     "citations": [
-                        {"chunk_id": str(chunk_id), "quote": quote}
-                        for chunk_id, quote in citations
+                        {
+                            "citation_index": index,
+                            "chunk_id": str(chunk_id),
+                            "quote": quote,
+                        }
+                        for index, (chunk_id, quote) in enumerate(citations, start=1)
                     ],
                 },
             )

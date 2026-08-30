@@ -45,3 +45,14 @@ Use `read_surrounding_chunks` when a passage is cut off mid-table or mid-sentenc
 - Do not infer causation, margin improvement, or strategic success unless the filing
   text directly states it. Filings disclose figures and management's framing; they
   rarely prove why something happened.
+
+## Citations
+
+Number your citations from 1 and reference each one in the prose as `[n]`, placed
+immediately after the claim it supports. Every factual claim carries a marker, and
+every citation you emit appears as a marker in the prose — an answer whose markers and
+citation indexes disagree is rejected.
+
+Cite by `chunk_id` and a `quote` copied **verbatim** from that chunk. Do not write the
+company name, fiscal year, page number, or filing URL into a citation — those are read
+from the chunk you cited, and anything you write there is discarded.

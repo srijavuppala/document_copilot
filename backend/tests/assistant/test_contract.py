@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import pytest
 from pydantic import ValidationError
@@ -39,3 +39,31 @@ def test_document_agent_exposes_retrieval_tools() -> None:
     assert {"search_filings", "read_chunk", "read_surrounding_chunks"}.issubset(
         agent._function_toolset.tools
     )
+
+
+def test_answer_rejects_a_marker_with_no_matching_citation():
+    with pytest.raises(ValidationError, match="do not match"):
+        Answer(
+            prose="Net sales grew [1] and margin widened [2].",
+            citations=[Citation(citation_index=1, chunk_id=uuid4(), quote="grew")],
+        )
+
+
+def test_answer_rejects_a_citation_with_no_marker_in_the_prose():
+    with pytest.raises(ValidationError, match="do not match"):
+        Answer(
+            prose="Net sales grew.",
+            citations=[Citation(citation_index=1, chunk_id=uuid4(), quote="grew")],
+        )
+
+
+def test_answer_accepts_matching_markers_and_indexes():
+    answer = Answer(
+        prose="Net sales grew [1] and margin widened [2].",
+        citations=[
+            Citation(citation_index=1, chunk_id=uuid4(), quote="grew"),
+            Citation(citation_index=2, chunk_id=uuid4(), quote="widened"),
+        ],
+    )
+
+    assert len(answer.citations) == 2

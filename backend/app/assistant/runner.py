@@ -19,6 +19,7 @@ from pydantic_ai.messages import ModelMessage, RetryPromptPart
 from pydantic_ai.models import Model
 
 from app.assistant.agent import DEFAULT_MODEL, OUTPUT_RETRIES, build_document_agent
+from app.assistant.citations import ResolvedCitation, resolve_citations
 from app.assistant.deps import DocumentAgentDeps, RetrievedChunkLedger
 from app.assistant.outputs import Answer, InsufficientEvidence
 from app.grounding import GroundingValidator
@@ -54,6 +55,12 @@ class GroundedRun:
     @property
     def retrieved_chunks(self) -> tuple[SearchResult, ...]:
         return self.ledger.snapshot()
+
+    @property
+    def resolved_citations(self) -> tuple[ResolvedCitation, ...]:
+        if not isinstance(self.result, Answer):
+            return ()
+        return resolve_citations(self.result.citations, ledger=self.ledger)
 
     @property
     def exit_code(self) -> int:

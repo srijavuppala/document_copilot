@@ -50,6 +50,10 @@ def main() -> int:
     )
 
     print(run.result.model_dump_json(indent=2))
+    for citation in run.resolved_citations:
+        print(f"\n[{citation.citation_index}] {citation.source.label()}")
+        print(f'    "{citation.quote}"')
+        print(f"    {citation.source.edgar_url}")
     print(
         f"\nchunks seen: {len(run.ledger)}  outcome: {type(run.result).__name__}",
         file=sys.stderr,
