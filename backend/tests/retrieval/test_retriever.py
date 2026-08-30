@@ -4,9 +4,9 @@ from collections.abc import Sequence
 from typing import Self
 from uuid import UUID
 
-from retrieval.fusion import reciprocal_rank_fusion
-from retrieval.retriever import DocumentRetriever
-from retrieval.types import FilingScope, SearchResult
+from app.retrieval.fusion import reciprocal_rank_fusion
+from app.retrieval.retriever import DocumentRetriever
+from app.retrieval.types import FilingScope, SearchResult
 
 
 class FakeEmbeddingClient:
@@ -51,7 +51,7 @@ def test_filing_scope_normalizes_values() -> None:
 
 
 def test_retriever_runs_per_partition_and_reports_missing(monkeypatch) -> None:
-    from retrieval import retriever as retriever_module
+    from app.retrieval import retriever as retriever_module
 
     calls: list[FilingScope] = []
 
@@ -95,7 +95,7 @@ def _result(chunk_id: str) -> SearchResult:
 
 
 def test_read_surrounding_chunks_is_bounded_to_a_two_chunk_window(monkeypatch) -> None:
-    from retrieval import retriever as retriever_module
+    from app.retrieval import retriever as retriever_module
 
     captured: list[list[int]] = []
 
@@ -123,7 +123,7 @@ def test_read_surrounding_chunks_is_bounded_to_a_two_chunk_window(monkeypatch) -
 def test_per_partition_quota_keeps_a_floor_across_many_partitions(
     monkeypatch,
 ) -> None:
-    from retrieval import retriever as retriever_module
+    from app.retrieval import retriever as retriever_module
 
     limits: list[int] = []
 

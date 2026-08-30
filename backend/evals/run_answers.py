@@ -14,14 +14,14 @@ from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
+from app.assistant.agent import DEFAULT_MODEL
+from app.assistant.outputs import Answer, InsufficientEvidence
+from app.assistant.runner import GroundedRun, GroundingFailure, run_grounded_answer
 from app.config import settings
-from assistant.agent import DEFAULT_MODEL
-from assistant.outputs import Answer, InsufficientEvidence
-from assistant.runner import GroundedRun, GroundingFailure, run_grounded_answer
+from app.grounding.validator import quote_in_chunk
+from app.retrieval import DocumentRetriever
 from evals.golden import GOLDEN_QUESTIONS, GoldenQuestion
-from grounding.validator import quote_in_chunk
 from ingest.embeddings import OpenAIEmbeddingClient
-from retrieval import DocumentRetriever
 
 
 def main() -> int:

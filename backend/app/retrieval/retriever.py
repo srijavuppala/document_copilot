@@ -6,15 +6,15 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
-from ingest.embeddings import EmbeddingClient
-from retrieval.fusion import reciprocal_rank_fusion
-from retrieval.queries import (
+from app.retrieval.fusion import reciprocal_rank_fusion
+from app.retrieval.queries import (
     full_text_search,
     read_chunk_by_id,
     read_chunks_by_indexes,
     vector_search,
 )
-from retrieval.types import FilingScope, RetrievalResponse, SearchResult
+from app.retrieval.types import FilingScope, RetrievalResponse, SearchResult
+from ingest.embeddings import EmbeddingClient
 
 PartitionKey = tuple[str | None, int | None]
 PartitionResults = tuple[PartitionKey, tuple[SearchResult, ...]]

@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from uuid import UUID
 
-from assistant.outputs import Answer, Citation
-from grounding.validator import GroundingValidator, quote_in_chunk
-from retrieval.types import SearchResult
+from app.assistant.outputs import Answer, Citation
+from app.grounding.validator import GroundingValidator, quote_in_chunk
+from app.retrieval.types import SearchResult
 
 
 def test_quote_in_chunk_normalizes_whitespace_quotes_and_case() -> None:

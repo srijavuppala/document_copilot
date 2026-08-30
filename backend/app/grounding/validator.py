@@ -4,8 +4,8 @@ import unicodedata
 from dataclasses import dataclass
 from uuid import UUID
 
-from assistant.outputs import Answer
-from retrieval.types import SearchResult
+from app.assistant.outputs import Answer
+from app.retrieval.types import SearchResult
 
 
 @dataclass(frozen=True)

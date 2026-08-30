@@ -6,12 +6,12 @@ import sys
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
+from app.assistant.agent import DEFAULT_MODEL
+from app.assistant.runner import run_grounded_answer
 from app.config import settings
-from assistant.agent import DEFAULT_MODEL
-from assistant.runner import run_grounded_answer
+from app.retrieval import DocumentRetriever, FilingScope
+from app.retrieval.sections import SECTION_LABELS, UnknownSectionError
 from ingest.embeddings import OpenAIEmbeddingClient
-from retrieval import DocumentRetriever, FilingScope
-from retrieval.sections import SECTION_LABELS, UnknownSectionError
 
 
 def main() -> int:

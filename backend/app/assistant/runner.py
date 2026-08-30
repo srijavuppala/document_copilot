@@ -18,12 +18,12 @@ from pydantic_ai.exceptions import UnexpectedModelBehavior
 from pydantic_ai.messages import ModelMessage, RetryPromptPart
 from pydantic_ai.models import Model
 
-from assistant.agent import DEFAULT_MODEL, OUTPUT_RETRIES, build_document_agent
-from assistant.deps import DocumentAgentDeps, RetrievedChunkLedger
-from assistant.outputs import Answer, InsufficientEvidence
-from grounding import GroundingValidator
-from retrieval import DocumentRetriever
-from retrieval.types import FilingScope, SearchResult
+from app.assistant.agent import DEFAULT_MODEL, OUTPUT_RETRIES, build_document_agent
+from app.assistant.deps import DocumentAgentDeps, RetrievedChunkLedger
+from app.assistant.outputs import Answer, InsufficientEvidence
+from app.grounding import GroundingValidator
+from app.retrieval import DocumentRetriever
+from app.retrieval.types import FilingScope, SearchResult
 
 
 class GroundingFailure(BaseModel):

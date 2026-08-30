@@ -12,15 +12,15 @@ from uuid import UUID
 from pydantic_ai.messages import ModelMessage, ModelResponse, ToolCallPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
-from assistant.outputs import Answer, InsufficientEvidence
-from assistant.runner import (
+from app.assistant.outputs import Answer, InsufficientEvidence
+from app.assistant.runner import (
     EXIT_ANSWER,
     EXIT_GROUNDING_FAILURE,
     EXIT_INSUFFICIENT_EVIDENCE,
     GroundingFailure,
     run_grounded_answer,
 )
-from retrieval.types import FilingScope, RetrievalResponse, SearchResult
+from app.retrieval.types import FilingScope, RetrievalResponse, SearchResult
 
 CHUNK_A = UUID("11111111-1111-4111-8111-111111111111")
 CHUNK_B = UUID("22222222-2222-4222-8222-222222222222")

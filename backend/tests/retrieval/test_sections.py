@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import pytest
 
-from retrieval.sections import (
+from app.retrieval.sections import (
     SECTION_LABELS,
     UnknownSectionError,
     resolve_section_label,
 )
-from retrieval.types import FilingScope
+from app.retrieval.types import FilingScope
 
 
 @pytest.mark.parametrize(

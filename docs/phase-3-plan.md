@@ -23,13 +23,13 @@ The original plan called for six steps. All six landed, plus the packaging prere
 
 | File | State |
 | ---- | ----- |
-| `retrieval/sections.py` | **Done.** Canonical five-value vocabulary, alias resolution, raise-on-unknown, `SectionLabel` `Literal`. 6 tests. |
-| `assistant/deps.py` | **Done.** `RetrievedChunkLedger`; all three tools record; one ledger per run. |
-| `assistant/outputs.py` | **Done.** `Answer` (min 1 citation), `InsufficientEvidence`, `Citation`, union `GroundedAnswer`. |
-| `assistant/agent.py` | **Done.** Tools plus `@agent.output_validator` raising `ModelRetry` on ungrounded citations. |
-| `assistant/runner.py` | **Done.** `run_grounded_answer()`, `GroundedRun`, `GroundingFailure` as a runner-only outcome, exit codes. |
-| `assistant/cli.py` | **Done.** Pre-retrieval deleted; reduced to arg parsing plus the runner. |
-| `grounding/validator.py` | **Done.** Both checks, with NFKC / casefold / whitespace / curly-quote / NBSP / soft-hyphen normalization. |
+| `app/retrieval/sections.py` | **Done.** Canonical five-value vocabulary, alias resolution, raise-on-unknown, `SectionLabel` `Literal`. 6 tests. |
+| `app/assistant/deps.py` | **Done.** `RetrievedChunkLedger`; all three tools record; one ledger per run. |
+| `app/assistant/outputs.py` | **Done.** `Answer` (min 1 citation), `InsufficientEvidence`, `Citation`, union `GroundedAnswer`. |
+| `app/assistant/agent.py` | **Done.** Tools plus `@agent.output_validator` raising `ModelRetry` on ungrounded citations. |
+| `app/assistant/runner.py` | **Done.** `run_grounded_answer()`, `GroundedRun`, `GroundingFailure` as a runner-only outcome, exit codes. |
+| `app/assistant/cli.py` | **Done.** Pre-retrieval deleted; reduced to arg parsing plus the runner. |
+| `app/grounding/validator.py` | **Done.** Both checks, with NFKC / casefold / whitespace / curly-quote / NBSP / soft-hyphen normalization. |
 | `evals/run_answers.py` | **Done.** Separate CLI from `run_retrieval.py`, per-question JSON report. |
 | `tests/` | **Done.** 21 Phase 3 tests, including the `FunctionModel` grounding-loop cases the first pass identified as missing. |
 | `backend/pyproject.toml` | **Done.** `assistant` and `grounding` are in the wheel packages. |
@@ -52,7 +52,7 @@ property that made the first pass's two defects worth finding.
 
 ### P0-1 — Citations carry no filing and no page
 
-`assistant/outputs.py` is the whole citation contract:
+`app/assistant/outputs.py` is the whole citation contract:
 
 ```python
 class Citation(BaseModel):
@@ -62,13 +62,13 @@ class Citation(BaseModel):
 
 The brief asks for an answer that "cites the specific filing and the specific page" and
 shows the passage "so the analyst can verify in one click". A bare `chunk_id` is
-neither. `assistant/cli.py` prints `run.result.model_dump_json()`, so the human-readable
+neither. `app/assistant/cli.py` prints `run.result.model_dump_json()`, so the human-readable
 Phase 3 deliverable — the CLI output that Part 7 says to inspect — is a UUID and a quote
 with no way to tell which filing it came from.
 
 Everything needed already exists. `ingest/chunker.py` writes `ticker`, `company`,
 `fiscal_year`, `page`, `page_end`, `section`, `section_label`, `source_url` and
-`accession_number` into chunk metadata, and `retrieval/queries.py` carries that dict onto
+`accession_number` into chunk metadata, and `app/retrieval/queries.py` carries that dict onto
 every `SearchResult` verbatim. The ledger holds those `SearchResult`s. The join is
 available and simply never performed.
 
@@ -97,7 +97,7 @@ its own join.
 
 ### P0-2 — `GroundingFailure` is inferred from an exception that means many things
 
-`assistant/runner.py`:
+`app/assistant/runner.py`:
 
 ```python
 except UnexpectedModelBehavior as exc:
@@ -171,7 +171,7 @@ header = f"{metadata.company} - FY{metadata.fiscal_year} {metadata.filing_type} 
 chunk_text = f"{header}\n\n{body}"
 ```
 
-`grounding/validator.py` runs its substring check against `chunk.chunk_text`, header
+`app/grounding/validator.py` runs its substring check against `chunk.chunk_text`, header
 included. So `"Apple Inc. - FY2024 10-K - Item 8"` validates as a verbatim quote from the
 filing. It is not in the filing. We wrote it.
 
@@ -268,7 +268,7 @@ in a thread for now. That is fine and does not need solving in Phase 3.
 
 ### P3-10 — Tool retries silently default to 1
 
-`assistant/agent.py` passes `retries={"output": OUTPUT_RETRIES}`. An unspecified key falls
+`app/assistant/agent.py` passes `retries={"output": OUTPUT_RETRIES}`. An unspecified key falls
 back to 1, so *tool* retries are 1. The `UnknownSectionError` → `ModelRetry` path exists
 specifically to let the model correct a bad section name; with a budget of 1 it gets one
 correction, and a second mistake ends the run — reported, per P0-2, as a grounding
@@ -297,36 +297,36 @@ the CLI and Phase 4's orchestrator branch on.
 
 Each step is independently verifiable. Steps 1–3 are the P0s.
 
-### 1. Resolved citations (`assistant/runner.py`, `assistant/cli.py`)
+### 1. Resolved citations (`app/assistant/runner.py`, `app/assistant/cli.py`)
 
 `ResolvedCitation`, the ledger join on `GroundedRun`, and a CLI that prints filing, page,
 section and URL beside each quote. First, because it is what makes every later step
 humanly inspectable.
 
-### 2. Honest failure classification (`assistant/deps.py`, `assistant/agent.py`, `assistant/runner.py`)
+### 2. Honest failure classification (`app/assistant/deps.py`, `app/assistant/agent.py`, `app/assistant/runner.py`)
 
 `validation_failures` on deps, appended by the output validator. `RunFault` as a distinct
 outcome with its own exit code. Explicit `{"tools": 2, "output": 2}`.
 
-### 3. Answer-level partition coverage (`evals/run_answers.py`, `assistant/agent.py`)
+### 3. Answer-level partition coverage (`evals/run_answers.py`, `app/assistant/agent.py`)
 
 Eval assertion first — it is measurable and changes no model behaviour — then the
 validator rule.
 
-### 4. Grounding strength (`ingest/chunker.py`, `grounding/validator.py`)
+### 4. Grounding strength (`ingest/chunker.py`, `app/grounding/validator.py`)
 
 Header offset into chunk metadata, body-only substring match, quote length floor. The
 metadata change needs a re-ingest; it is cheap and idempotent by design
 ([build-plan.md](build-plan.md) §7), and it does not alter stored chunk text.
 
-### 5. Derived `what_was_searched` (`assistant/runner.py`, `assistant/outputs.py`)
+### 5. Derived `what_was_searched` (`app/assistant/runner.py`, `app/assistant/outputs.py`)
 
-### 6. Contract changes (`assistant/outputs.py`, `assistant/instructions.md`, `evals/golden.py`)
+### 6. Contract changes (`app/assistant/outputs.py`, `app/assistant/instructions.md`, `evals/golden.py`)
 
 `OutOfScope` in the union and the instructions. Q10 relabelled with a no-causation prose
 assertion. Unanswerable Q11 added.
 
-### 7. Async runner with message history (`assistant/runner.py`, callers)
+### 7. Async runner with message history (`app/assistant/runner.py`, callers)
 
 Last, because it touches the signature every earlier step also edits.
 
@@ -379,8 +379,8 @@ The step Phase 3 has never had. In order:
 4. `uv run python -m evals.run_answers --output docs/evals/answers-run-1.json` — all
    questions. Required: `all_passed`, `grounding_failures == 0`, `run_errors == 0`, every
    question at `answer_partition_coverage == 1.0`, and Q11 refusing.
-5. `uv run python -m assistant.cli "Should I buy NVDA?"` — returns `OutOfScope`.
-6. `uv run python -m assistant.cli "What did Tesla say about battery supply in FY2023?"` —
+5. `uv run python -m app.assistant.cli "Should I buy NVDA?"` — returns `OutOfScope`.
+6. `uv run python -m app.assistant.cli "What did Tesla say about battery supply in FY2023?"` —
    returns `InsufficientEvidence` with a ledger-derived `what_was_searched`.
 7. Open three citations from the run-1 JSON at their `source_url` and cited page, and
    confirm the quote is there. No automated test substitutes for this, and it also closes

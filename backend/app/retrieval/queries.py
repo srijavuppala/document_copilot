@@ -6,7 +6,7 @@ from sqlalchemy import Select, func, select
 from sqlalchemy.orm import Session
 
 from app.database.models import DocumentChunk, SourceDocument
-from retrieval.types import FilingScope, SearchResult
+from app.retrieval.types import FilingScope, SearchResult
 
 
 def vector_search(

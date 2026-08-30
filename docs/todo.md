@@ -401,13 +401,13 @@ at least one expected section. No tuning escalation was needed.
 
 ### Hybrid Retrieval
 
-- [x] Create `retrieval/queries.py`.
+- [x] Create `app/retrieval/queries.py`.
   - [x] Bounded pgvector query over `document_chunks`.
   - [x] Postgres full-text query over `document_chunks`.
   - [x] Apply ticker, fiscal year, and section filters inside both queries.
-- [x] Create `retrieval/fusion.py`.
+- [x] Create `app/retrieval/fusion.py`.
   - [x] Reciprocal Rank Fusion in Python.
-- [x] Create `retrieval/retriever.py`.
+- [x] Create `app/retrieval/retriever.py`.
   - [x] `FilingScope(tickers, fiscal_years, sections)`.
   - [x] `search_filings(query, scope, k)`.
   - [x] Return `RetrievalResponse` with results plus `missing_partitions`.
@@ -485,7 +485,7 @@ Done when:
 
 ### Typed Output Contract
 
-- [ ] Create `assistant/outputs.py`.
+- [ ] Create `app/assistant/outputs.py`.
 - [ ] Define `Answer`.
   - [ ] `prose`.
   - [ ] `citations: list[Citation]`.
@@ -505,19 +505,19 @@ Done when:
 
 ### Assistant Agent
 
-- [ ] Create `assistant/deps.py`.
+- [ ] Create `app/assistant/deps.py`.
   - [ ] `DocumentAgentDeps`.
   - [ ] `user_id`.
   - [ ] `thread_id`.
   - [ ] `retriever`.
   - [ ] `grounding_validator`.
   - [ ] No global dependencies.
-- [ ] Create `assistant/agent.py`.
+- [ ] Create `app/assistant/agent.py`.
   - [ ] Tool: `search_filings`.
   - [ ] Tool: `read_chunk`.
   - [ ] Tool: `read_surrounding_chunks`.
   - [ ] No agent-generated SQL.
-- [ ] Create `assistant/instructions.md`.
+- [ ] Create `app/assistant/instructions.md`.
   - [ ] Answer only from retrieved passages.
   - [ ] Cite every factual claim.
   - [ ] Say when evidence is insufficient.
@@ -526,7 +526,7 @@ Done when:
 
 ### Grounding Validator
 
-- [ ] Create `grounding/validator.py`.
+- [ ] Create `app/grounding/validator.py`.
 - [ ] Validation check 1: cited chunk was retrieved for this request.
 - [ ] Validation check 2: normalized quote is a substring of the cited chunk text.
 - [ ] Normalize both sides.

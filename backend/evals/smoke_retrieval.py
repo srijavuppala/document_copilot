@@ -22,11 +22,11 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session
 
 from app.config import settings
+from app.retrieval import DocumentRetriever
+from app.retrieval.queries import full_text_search, vector_search
+from app.retrieval.sections import SECTION_LABELS, UnknownSectionError
+from app.retrieval.types import FilingScope
 from ingest.embeddings import OpenAIEmbeddingClient
-from retrieval import DocumentRetriever
-from retrieval.queries import full_text_search, vector_search
-from retrieval.sections import SECTION_LABELS, UnknownSectionError
-from retrieval.types import FilingScope
 
 PASS = "PASS"
 FAIL = "FAIL"

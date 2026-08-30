@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from uuid import UUID
 
+from app.retrieval.types import FilingScope, SearchResult
 from evals.golden import GOLDEN_QUESTIONS, GoldenQuestion
 from evals.run_retrieval import DEFAULT_K, build_question_report
-from retrieval.types import FilingScope, SearchResult
 
 
 def test_golden_questions_cover_client_brief_ten_questions() -> None:
@@ -101,9 +101,9 @@ def _result(ticker: str, fiscal_year: int, section: str) -> SearchResult:
 
 
 def test_answer_report_flags_a_citation_missing_from_the_ledger() -> None:
-    from assistant.deps import RetrievedChunkLedger
-    from assistant.outputs import Answer, Citation
-    from assistant.runner import GroundedRun
+    from app.assistant.deps import RetrievedChunkLedger
+    from app.assistant.outputs import Answer, Citation
+    from app.assistant.runner import GroundedRun
     from evals.run_answers import build_answer_report
 
     golden = _golden(("AAPL",), (2025,), ("item_8",))
@@ -129,9 +129,9 @@ def test_answer_report_flags_a_citation_missing_from_the_ledger() -> None:
 
 
 def test_answer_report_flags_an_unexpected_refusal() -> None:
-    from assistant.deps import RetrievedChunkLedger
-    from assistant.outputs import InsufficientEvidence
-    from assistant.runner import GroundedRun
+    from app.assistant.deps import RetrievedChunkLedger
+    from app.assistant.outputs import InsufficientEvidence
+    from app.assistant.runner import GroundedRun
     from evals.run_answers import build_answer_report
 
     golden = _golden(("AAPL",), (2025,), ("item_8",))
@@ -150,9 +150,9 @@ def test_answer_report_flags_an_unexpected_refusal() -> None:
 
 
 def test_answer_report_accepts_the_expected_refusal_on_question_ten() -> None:
-    from assistant.deps import RetrievedChunkLedger
-    from assistant.outputs import InsufficientEvidence
-    from assistant.runner import GroundedRun
+    from app.assistant.deps import RetrievedChunkLedger
+    from app.assistant.outputs import InsufficientEvidence
+    from app.assistant.runner import GroundedRun
     from evals.run_answers import build_answer_report
 
     golden = GOLDEN_QUESTIONS[9]

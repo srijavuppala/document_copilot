@@ -4,7 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-from retrieval.types import FilingScope
+from app.retrieval.types import FilingScope
 
 
 class Citation(BaseModel):

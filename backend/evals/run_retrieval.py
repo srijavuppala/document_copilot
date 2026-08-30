@@ -9,10 +9,10 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
 from app.config import settings
+from app.retrieval import DocumentRetriever
+from app.retrieval.types import SearchResult
 from evals.golden import GOLDEN_QUESTIONS, GoldenQuestion
 from ingest.embeddings import OpenAIEmbeddingClient
-from retrieval import DocumentRetriever
-from retrieval.types import SearchResult
 
 DEFAULT_K = 50
 REQUIRED_COVERAGE_QUESTION_IDS = frozenset({1, 2, 3, 4, 5, 6, 8, 9})

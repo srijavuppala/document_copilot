@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from uuid import UUID
 
-from retrieval.sections import resolve_section_label
+from app.retrieval.sections import resolve_section_label
 
 
 @dataclass(frozen=True)

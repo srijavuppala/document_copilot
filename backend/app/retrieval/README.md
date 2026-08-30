@@ -1,4 +1,4 @@
-# `retrieval/` — how filings get found
+# `app/retrieval/` — how filings get found
 
 This package answers one question: *given a natural-language query and a filing scope,
 which chunks should the assistant read?*
@@ -85,7 +85,7 @@ budget of 5 means 5 chunks *from that partition*, not 5 chunks filtered down to 
 | Setting | Value | Where | Why |
 | ------- | ----- | ----- | --- |
 | `k` (library default) | `10` | `DocumentRetriever.search_filings` | Conservative default for direct calls. |
-| `k` (agent tool) | `20` | `assistant/agent.py` | Enough context for a multi-part answer without flooding the prompt. |
+| `k` (agent tool) | `20` | `app/assistant/agent.py` | Enough context for a multi-part answer without flooding the prompt. |
 | `k` (evals) | `50` | `evals/run_retrieval.py` | Measurement wants headroom; all ten questions pass here. |
 | `MIN_TOTAL_CANDIDATES` | `50` | `retriever.py` | Retrieve at least 50 candidates *regardless of `k`*, so a small `k` still gets a well-covered pool to rank. |
 | `MIN_PARTITION_RESULTS` | `5` | `retriever.py` | A floor so a 25-partition query still gets 5 per partition instead of `ceil(50/25) = 2`. |

@@ -4,9 +4,9 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from uuid import UUID
 
-from grounding.validator import GroundingValidator
-from retrieval import DocumentRetriever
-from retrieval.types import SearchResult
+from app.grounding.validator import GroundingValidator
+from app.retrieval import DocumentRetriever
+from app.retrieval.types import SearchResult
 
 
 @dataclass(frozen=True)

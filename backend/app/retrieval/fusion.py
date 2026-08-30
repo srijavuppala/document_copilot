@@ -4,7 +4,7 @@ from collections import defaultdict
 from collections.abc import Sequence
 from uuid import UUID
 
-from retrieval.types import SearchResult
+from app.retrieval.types import SearchResult
 
 
 def reciprocal_rank_fusion(

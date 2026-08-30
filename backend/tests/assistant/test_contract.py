@@ -5,9 +5,9 @@ from uuid import UUID
 import pytest
 from pydantic import ValidationError
 
-from assistant.agent import build_document_agent
-from assistant.outputs import Answer, Citation, InsufficientEvidence
-from retrieval.types import FilingScope
+from app.assistant.agent import build_document_agent
+from app.assistant.outputs import Answer, Citation, InsufficientEvidence
+from app.retrieval.types import FilingScope
 
 
 def test_answer_requires_at_least_one_citation() -> None:

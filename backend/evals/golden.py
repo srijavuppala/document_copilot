@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from retrieval.types import FilingScope
+from app.retrieval.types import FilingScope
 
 ALL_TICKERS = ("AAPL", "AMZN", "GOOGL", "MSFT", "NVDA")
 ALL_YEARS = (2021, 2022, 2023, 2024, 2025)

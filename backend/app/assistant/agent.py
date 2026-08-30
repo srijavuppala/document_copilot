@@ -6,10 +6,10 @@ from uuid import UUID
 from pydantic_ai import Agent, ModelRetry, RunContext
 from pydantic_ai.models import Model
 
-from assistant.deps import DocumentAgentDeps
-from assistant.outputs import GroundedAnswer, InsufficientEvidence
-from retrieval.sections import SECTION_LABELS, SectionLabel, UnknownSectionError
-from retrieval.types import FilingScope, SearchResult
+from app.assistant.deps import DocumentAgentDeps
+from app.assistant.outputs import GroundedAnswer, InsufficientEvidence
+from app.retrieval.sections import SECTION_LABELS, SectionLabel, UnknownSectionError
+from app.retrieval.types import FilingScope, SearchResult
 
 INSTRUCTIONS_PATH = Path(__file__).with_name("instructions.md")
 DEFAULT_MODEL = "openai:gpt-4.1-mini"
