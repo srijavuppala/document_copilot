@@ -483,6 +483,17 @@ Done when:
 - [ ] Every quote is found inside the cited chunk.
 - [ ] An unanswerable question returns `InsufficientEvidence`.
 
+**2026-08-30 — verification attempted, blocked at the embedding step.** `uv run python -m evals.smoke_retrieval` and a single capped `uv run python -m evals.run_retrieval --k 50` both confirm the blocker: OpenAI returns `RateLimitError: billing_not_active` ("Your account is not active, please check your billing details") on every embedding call. `backend/.env` has all nine required variables set and the same environment reaches a live Supabase without trouble, so this is not a configuration problem — query embeddings simply cannot be generated. `evals/run_answers.py` was not run; it would fail at the same step and burn LLM tokens for no signal, so it was skipped rather than run to a known-pointless failure.
+
+What *is* verified, from the smoke check, independent of embeddings:
+- Corpus integrity: 25 documents, 1547 chunks, 1547 embedded.
+- Full-text search: 10 results for `revenue`, top score 4.7000.
+- Section filtering: 10 results, all `item_1a` (alias `Item 1A` resolved).
+- Scope filtering: 10 results, all AAPL FY2024.
+- Unknown-section guard: `Item 12` raises as expected.
+
+Vector search, the hybrid retriever, `run_retrieval`, and `run_answers` — everything downstream of query embeddings — remain unverified. None of the four boxes above are checked; none of Phase 3's grounding, citation, or refusal behavior has been measured against the live corpus. Re-run `cd backend && uv run python -m evals.run_answers --output evals/reports/answers-<date>.json` once the OpenAI account is active — that single command completes Steps 2, 4, and 5 of `task-5-brief.md` and produces the first real number.
+
 ### Typed Output Contract
 
 - [ ] Create `app/assistant/outputs.py`.

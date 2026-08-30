@@ -30,6 +30,10 @@ pnpm-debug.log*
 !/data/downloads/.gitkeep
 *.parquet
 
+# Eval report payloads (regenerated per run, never check in)
+backend/evals/reports/*
+!backend/evals/reports/.gitkeep
+
 # IDE / OS
 .vscode/
 .idea/
