@@ -66,20 +66,6 @@ uv run alembic upgrade head
 
 Only run the apply command when you are ready to change the database.
 
-## Load Source Documents
-
-After converting the downloaded filings to Markdown, load them into
-`source_documents`:
-
-```bash
-cd backend
-uv run python -m ingest.source_documents --markdown-dir ../data/markdown
-```
-
-The loader is idempotent by accession number and Markdown content hash:
-unchanged filings are skipped, changed filings are updated, and new filings are
-inserted.
-
 ## App Structure
 
 - `app/main.py` - FastAPI app and routes.

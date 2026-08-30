@@ -344,17 +344,11 @@ Done when:
   - [x] Unchanged document means no-op.
   - [x] Changed document means clean replace.
   - [x] Pipeline must work after repeated re-chunking, not just an empty DB.
-- [ ] Resolve the competing writers to `source_documents`.
-  - [ ] `ingest/source_documents.py` hashes the Docling Markdown in `data/markdown/`.
-  - [ ] `ingest/chunks.py` hashes the `lxml`-normalized Markdown parsed from `data/downloads/`.
-  - [ ] Both upsert by accession number, so their hashes never agree.
-  - [ ] Each CLI is idempotent on its own, but running the Markdown loader after chunk
-        ingestion rewrites all 25 rows and forces a full re-embed of 1547 chunks on the
-        next `ingest.chunks` run. Verified with a dry run: 25 updated, 0 unchanged.
-  - [ ] Pick one writer as the owner of `normalized_markdown` and `content_hash`, and
-        demote the other to a converter that does not write those columns.
-  - [ ] Until then, `ingest.chunks` is the writer of record. Do not run
-        `ingest.source_documents` against the live database.
+- [x] Resolve the competing writers to `source_documents`.
+  - [x] Deleted `ingest/source_documents.py` and the Docling conversion path.
+  - [x] `ingest.chunks` is the sole writer of `normalized_markdown` and `content_hash`.
+  - [x] See [markdown-table-audit.md](markdown-table-audit.md) for why the Docling
+        output was not worth cleaning.
 - [x] Build CLI runner.
   - [x] Read files from `data/downloads/`.
   - [x] Read metadata from `manifest.json`.

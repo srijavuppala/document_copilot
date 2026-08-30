@@ -94,3 +94,18 @@ Before ingestion, add a cleanup pass that:
 
 After cleanup, rerun this audit on the cleaned Markdown and add focused tests for
 the representative financial statement tables above.
+
+## Resolution (2026-08-30)
+
+This audit measured the **Docling** conversion in `data/markdown/`, which fed
+`ingest/source_documents.py`. That writer competed with `ingest/chunks.py` for
+`source_documents` rows — both upserted by accession number with hashes that could
+never agree — so re-ingestion never converged.
+
+The Docling path has been deleted. `ingest/chunks.py` is now the sole writer, and it
+reads `data/downloads/` HTML through `ingest/parser.py`, which cleans tables
+(`_collapse_adjacent_duplicates`, `_drop_empty_columns`, `_join_currency_cells`) and
+anchors pages against each filing's table of contents. The defects catalogued above do
+not apply to it.
+
+Kept as the record of why the Docling path was not worth cleaning.
